@@ -1,103 +1,209 @@
-import Image from "next/image";
+'use client';
+import { useTranslation } from 'react-i18next';
+import Header from '../components/Header';
+import HeroBanner from '../components/HeroBanner';
+import ProductSection from '../components/ProductSection';
+import PromotionalBanner from '../components/PromotionalBanner';
+import Newsletter from '../components/Newsletter';
+import Footer from '../components/Footer';
+
+// Sample product data
+const smartScreensProducts = [
+  {
+    name: "التلفزيون نيكاي 50 بوصة الترا اتش دي سمارت ال اي دي",
+    image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=300&h=200&fit=crop&crop=center",
+    oldPrice: "1,389.00",
+    newPrice: "949.00"
+  },
+  {
+    name: "شاشة سامسونج 55 بوصة 4K سمارت تي في",
+    image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=300&h=200&fit=crop&crop=center",
+    oldPrice: "2,199.00",
+    newPrice: "1,799.00"
+  },
+  {
+    name: "شاشة ال جي 65 بوصة OLED سمارت تي في",
+    image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=300&h=200&fit=crop&crop=center",
+    oldPrice: "3,499.00",
+    newPrice: "2,999.00"
+  },
+  {
+    name: "شاشة سوني 75 بوصة 8K سمارت تي في",
+    image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=300&h=200&fit=crop&crop=center",
+    oldPrice: "4,999.00",
+    newPrice: "4,299.00"
+  }
+];
+
+const electronicDevicesProducts = [
+  {
+    name: "مبرد مياه كهربائي سمارت",
+    image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&h=200&fit=crop&crop=center",
+    oldPrice: "299.00",
+    newPrice: "199.00"
+  },
+  {
+    name: "طنجرة ضغط كهربائية",
+    image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&h=200&fit=crop&crop=center",
+    oldPrice: "399.00",
+    newPrice: "299.00"
+  },
+  {
+    name: "موقد كهربائي سمارت",
+    image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&h=200&fit=crop&crop=center",
+    oldPrice: "599.00",
+    newPrice: "449.00"
+  },
+  {
+    name: "غلاية كهربائية سريعة",
+    image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&h=200&fit=crop&crop=center",
+    oldPrice: "199.00",
+    newPrice: "149.00"
+  },
+  {
+    name: "مفرمة طعام كهربائية",
+    image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&h=200&fit=crop&crop=center",
+    oldPrice: "249.00",
+    newPrice: "179.00"
+  },
+  {
+    name: "قاتل حشرات كهربائي",
+    image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&h=200&fit=crop&crop=center",
+    oldPrice: "99.00",
+    newPrice: "69.00"
+  },
+  {
+    name: "مكواة بخار كهربائية",
+    image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&h=200&fit=crop&crop=center",
+    oldPrice: "179.00",
+    newPrice: "129.00"
+  },
+  {
+    name: "خلاط كهربائي متعدد الوظائف",
+    image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&h=200&fit=crop&crop=center",
+    oldPrice: "349.00",
+    newPrice: "279.00"
+  }
+];
+
+const smartPhonesProducts = [
+  {
+    name: "أوبو ايه 3 إكس 4 جي، 128 جيجا، أحمر",
+    image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&h=200&fit=crop&crop=center",
+    oldPrice: "899.00",
+    newPrice: "699.00"
+  },
+  {
+    name: "ابل ايفون 16 برو - 128 جيجا بايت - تيتانيوم صحراوي",
+    image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&h=200&fit=crop&crop=center",
+    oldPrice: "4,999.00",
+    newPrice: "4,599.00"
+  },
+  {
+    name: "سامسونج جالكسي اس 24 الترا - 256 جيجا - أسود",
+    image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&h=200&fit=crop&crop=center",
+    oldPrice: "3,799.00",
+    newPrice: "3,399.00"
+  },
+  {
+    name: "شاومي ريدمي نوت 13 برو - 256 جيجا - أزرق",
+    image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&h=200&fit=crop&crop=center",
+    oldPrice: "1,299.00",
+    newPrice: "999.00"
+  }
+];
+
+const promotionalBanners = [
+  {
+    title: "ruinedWithElectronics",
+    image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=100&h=100&fit=crop&crop=center",
+    oldPrice: "199.00",
+    newPrice: "129.00"
+  },
+  {
+    title: "ruinedWithElectronics",
+    image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=100&h=100&fit=crop&crop=center",
+    oldPrice: "299.00",
+    newPrice: "199.00"
+  },
+  {
+    title: "ruinedWithElectronics",
+    image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=100&h=100&fit=crop&crop=center",
+    oldPrice: "149.00",
+    newPrice: "99.00"
+  }
+];
+
+const bottomBanners = [
+  {
+    title: "offersOnScreens",
+    image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=200&h=150&fit=crop&crop=center",
+    oldPrice: "2,999.00",
+    newPrice: "2,499.00"
+  },
+  {
+    title: "airAsYouLike",
+    image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200&h=150&fit=crop&crop=center",
+    oldPrice: "599.00",
+    newPrice: "449.00"
+  }
+];
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
+    <div className="min-h-screen bg-white">
+      <Header />
+      
+      <main>
+        <HeroBanner />
+        
+        {/* Smart Screens Section */}
+        <ProductSection 
+          title="smartScreensTitle"
+          products={smartScreensProducts}
+          id="smart-screens"
         />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
+        
+        {/* Mid-page Promotional Banners */}
+        <section className="py-8 bg-gray-50">
+          <div className="container mx-auto px-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {promotionalBanners.map((banner, index) => (
+                <PromotionalBanner key={index} banner={banner} />
+              ))}
+            </div>
+          </div>
+        </section>
+        
+        {/* Electronic Devices Section */}
+        <ProductSection 
+          title="electronicDevicesTitle"
+          products={electronicDevicesProducts}
+          id="electronic-devices"
+        />
+        
+        {/* Smart Phones Section */}
+        <ProductSection 
+          title="smartPhonesTitle"
+          products={smartPhonesProducts}
+          id="smart-phones"
+        />
+        
+        {/* Bottom Promotional Banners */}
+        <section className="py-8 bg-gray-50">
+          <div className="container mx-auto px-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {bottomBanners.map((banner, index) => (
+                <PromotionalBanner key={index} banner={banner} />
+              ))}
+            </div>
+          </div>
+        </section>
+        
+        <Newsletter />
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      
+      <Footer />
     </div>
   );
 }
